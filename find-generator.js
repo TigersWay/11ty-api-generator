@@ -43,6 +43,9 @@ class FindGenerator {
       type: "text",
     }, fetchOptions);
 
+    opts.fetchOptions = Object.assign({ headers: {} }, opts.fetchOptions);
+    opts.fetchOptions.headers["user-agent"] = `${opts.fetchOptions.headers["user-agent"] || ""} 11ty.dev/api-services`.trim();
+
     let response = await Fetch(this.url, opts);
 
     this.html = response;
